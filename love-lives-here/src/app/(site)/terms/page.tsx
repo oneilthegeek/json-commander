@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Terms and conditions", description: 
 export default function Terms() {
   return (
     <Policy title="Terms and conditions" lab="The small print" updated="17 November 2026">
-      <p>These terms apply when you order from Love Lives Here (“LLH”) through loveliveshere.ng. By placing an order you agree to them.</p>
+      <p>These terms apply when you order from Love Lives Here (“LLH”) through loveliveshereng.com. By placing an order you agree to them.</p>
       <h2>Your order</h2>
       <ul>
         <li>Prices are in Naira and shown before you pay. The delivery fee for listed Lagos areas is fixed; for other areas and other states we confirm the fee before you pay.</li>

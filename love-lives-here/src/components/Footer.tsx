@@ -42,7 +42,7 @@ export async function Footer() {
           <a rel="noopener noreferrer" target="_blank" href={b.substackProfile}>Dear Lovers on Substack</a>
         </div>
       </div>
-      <div className="box legal"><span>© {new Date().getFullYear()} Love Lives Here</span><span>loveliveshere.ng · @loveliveshere.ng</span></div>
+      <div className="box legal"><span>© {new Date().getFullYear()} Love Lives Here</span><span>loveliveshereng.com · @loveliveshere.ng</span></div>
     </footer>
   );
 }

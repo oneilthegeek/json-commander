@@ -7,10 +7,10 @@ This costs roughly a fixed US$6–12 a month, there's one thing to back up (the 
 Alternative: Vercel (Pro plan is required for commercial use) + Neon/Supabase Postgres. Both work. Set `DATABASE_SSL=require`, and note that Vercel's 4.5 MB request limit caps photo and voice uploads below the app's own limits.
 
 ## Steps (VPS)
-1. Point `loveliveshere.ng` and `www` DNS A records at the server.
+1. Point `loveliveshereng.com` and `www` DNS A records at the server.
 2. On the server: install Docker, clone the repo, `cd love-lives-here/deploy`.
 3. `cp ../.env.example .env` and fill it in:
-   - `APP_URL=https://loveliveshere.ng`
+   - `APP_URL=https://loveliveshereng.com`
    - `APP_SECRET` = `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` (changing it later invalidates existing private order links)
    - `POSTGRES_PASSWORD` = a long random string
    - Paystack, newsletter and email keys (below)
@@ -34,7 +34,7 @@ Alternative: Vercel (Pro plan is required for commercial use) + Neon/Supabase Po
 ## Paystack (payments)
 1. Paystack dashboard → Settings → API Keys & Webhooks.
 2. **Test first:** put the `sk_test_…` secret key in `PAYSTACK_SECRET_KEY`. Orders paid with a test key are flagged as test orders and excluded from sales figures.
-3. **Webhook URL:** `https://loveliveshere.ng/api/webhooks/paystack` (the app checks the `x-paystack-signature` HMAC; unsigned calls get 401).
+3. **Webhook URL:** `https://loveliveshereng.com/api/webhooks/paystack` (the app checks the `x-paystack-signature` HMAC; unsigned calls get 401).
 4. The callback URL is set per transaction by the app; no dashboard setting is needed.
 5. Do a real test-mode payment end to end, then a test refund from the order page.
 6. Go live: complete Paystack business verification (CAC, bank account), then replace the key with `sk_live_…`. Leave `PAYSTACK_BASE_URL` unset.
@@ -54,7 +54,7 @@ Set `RESEND_API_KEY` and `EMAIL_FROM` (verify the domain in Resend). Emails then
 
 ## Monitoring and errors
 - Docker restarts the app automatically, and there's a health check on `/robots.txt`.
-- Use any uptime monitor (e.g. UptimeRobot, free) on `https://loveliveshere.ng/` and `/api/zones`.
+- Use any uptime monitor (e.g. UptimeRobot, free) on `https://loveliveshereng.com/` and `/api/zones`.
 - Server errors are logged to stdout: `docker compose logs -f app`.
 - **Alerts:** set `ALERT_WEBHOOK_URL` to a Slack, Discord or Google Chat incoming webhook to be told about unhandled server errors, payment amount mismatches, duplicate payments, failed webhook processing, failed emails and stock shortfalls. Alerts contain order numbers only, never customer details. A full error tracker such as Sentry is optional.
 
@@ -67,4 +67,4 @@ Set `RESEND_API_KEY` and `EMAIL_FROM` (verify the domain in Resend). Emails then
 The app connects as `llh_app`, which owns only the `llh` database. Don't use the `postgres` superuser in `DATABASE_URL`. On managed Postgres, create a dedicated role per environment.
 
 ## Search Console
-After launch: verify `loveliveshere.ng` in Google Search Console (DNS TXT), submit `https://loveliveshere.ng/sitemap.xml`, and check the Product and LocalBusiness rich-result reports. Also set up a Google Business Profile for local search.
+After launch: verify `loveliveshereng.com` in Google Search Console (DNS TXT), submit `https://loveliveshereng.com/sitemap.xml`, and check the Product and LocalBusiness rich-result reports. Also set up a Google Business Profile for local search.

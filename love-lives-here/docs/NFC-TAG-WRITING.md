@@ -3,7 +3,7 @@
 The website creates the digital page. Programming the physical chip is a separate, manual step, because a web browser can't write NFC tags reliably on every phone (iPhones can't at all from a browser).
 
 ## What goes on the chip
-Only one thing: the card's link, for example `https://loveliveshere.ng/c/Xy3…` (shown on **Admin → order → Gold Card**). All the content lives on the website, so you can edit, schedule, lock or switch off a card without touching the chip.
+Only one thing: the card's link, for example `https://loveliveshereng.com/c/Xy3…` (shown on **Admin → order → Gold Card**). All the content lives on the website, so you can edit, schedule, lock or switch off a card without touching the chip.
 
 ## Supplies
 - NTAG213 / NTAG215 / NTAG216 stickers or cards (NTAG213 is enough for a link).
