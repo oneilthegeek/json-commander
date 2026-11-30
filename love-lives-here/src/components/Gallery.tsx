@@ -18,7 +18,7 @@ export function Gallery({ images, name }: { images: Img[]; name: string }) {
       <div className="slides" ref={ref} aria-label={`Photos of ${name}`} role="region" tabIndex={0}
         onScroll={(e) => { const el = e.currentTarget; const k = Math.round(el.scrollLeft / el.clientWidth); if (k !== i) setI(k); }}>
         {images.map((im, k) => (
-          <div className="slide" key={im.src} aria-hidden={k !== i}>
+          <div className={`slide${im.width > im.height * 1.15 ? " wide" : ""}`} key={im.src} aria-hidden={k !== i}>
             <Image quality={IMG_Q} src={im.src} alt={im.alt} fill priority={k === 0} sizes="(min-width: 900px) 55vw, 100vw" />
           </div>
         ))}

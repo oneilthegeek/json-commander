@@ -65,7 +65,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="pdp">
         <div>
           {p.images.length ? <Gallery images={p.images.map((i) => ({ src: i.src, alt: i.alt, width: i.width, height: i.height }))} name={p.name} />
-            : <div style={{ aspectRatio: "300 / 340" }}>{p.kind === "llh_tag" && <TagArt />}</div>}
+            : <div className="pdp-art">{p.kind === "llh_tag" && <TagArt />}</div>}
         </div>
         <div className="pdp-info">
           {p.badge && <span className="lab">{p.badge}</span>}

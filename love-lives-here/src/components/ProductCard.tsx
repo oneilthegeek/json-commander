@@ -8,7 +8,7 @@ import type { ClientProduct } from "@/lib/present";
 export function ProductCard({ p, whatsapp, flower }: { p: ClientProduct; whatsapp: string; flower?: boolean }) {
   return (
     <article className={`prod${flower ? " flower" : ""}`} aria-labelledby={`h-${p.slug}`}>
-      <Link className="pic" href={`/shop/${p.slug}`} tabIndex={-1} aria-hidden="true">
+      <Link className={`pic${p.image && p.image.width > p.image.height * 1.15 ? " wide" : ""}`} href={`/shop/${p.slug}`} tabIndex={-1} aria-hidden="true">
         {p.image ? (
           <Image quality={IMG_Q} src={p.image.src} alt="" fill sizes="(min-width: 900px) 30vw, (min-width: 560px) 45vw, 90vw" />
         ) : p.kind === "llh_tag" ? <TagArt label="" /> : null}
